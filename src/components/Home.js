@@ -145,7 +145,7 @@ function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow rise" style={{ '--i': 0 }}>
-              Software Engineer
+              AI Platform Engineer
             </p>
             <h1 className="hero-title rise" style={{ '--i': 1 }}>
               Martin Dang

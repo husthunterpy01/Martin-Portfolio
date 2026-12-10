@@ -99,7 +99,7 @@ function TerminalDock({ theme, setTheme, onGuide }) {
           triggerCat();
           break;
         case 'whoami':
-          print('martin dang, software engineer. perth, australia.', 'type `cd about` to learn more.');
+          print('martin dang, ai platform engineer. perth, australia.', 'type `cd about` to learn more.');
           break;
         case 'references':
         case 'refs':

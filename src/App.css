@@ -1883,9 +1883,64 @@ kbd {
 }
 
 /* References page */
-.ref-list {
+.ref-slides {
   display: grid;
-  gap: 20px;
+}
+
+.ref-slides > .ref-row {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ref-slides > .ref-row.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ref-slides > .ref-row.active {
+    animation: ref-in 0.4s var(--ease);
+  }
+}
+
+@keyframes ref-in {
+  from { opacity: 0; translate: 24px 0; }
+}
+
+.ref-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ref-dots {
+  display: flex;
+}
+
+.ref-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.ref-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+}
+
+.ref-dot.active::before {
+  background: var(--accent);
 }
 
 .ref-row {

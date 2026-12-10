@@ -1,22 +1,31 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PiEnvelopeSimple, PiLinkedinLogo } from 'react-icons/pi';
+import { PiArrowLeft, PiArrowRight, PiEnvelopeSimple, PiLinkedinLogo } from 'react-icons/pi';
 import { references } from '../data/references';
 
-const References = () => (
-  <section id="references" className="section page">
-    <div className="container reveal">
-      <h1 className="page-title">References</h1>
-      <p className="page-intro">
-        People who have worked with me and can speak to my work.
-        {references.length === 0 &&
-          ' Referee details are available on request, so please get in touch.'}
-      </p>
+// One quote at a time. The slides are stacked in a single grid cell, so the box
+// keeps the height of the longest quote and the page doesn't jump.
+function ReferenceSlider() {
+  const [active, setActive] = useState(0);
+  const count = references.length;
+  const go = (i) => setActive((i + count) % count);
 
-      {references.length > 0 && (
-        <ul className="ref-list">
-          {references.map((r) => (
-            <li key={r.name} className="ref-row tilt" data-tilt="2">
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+  };
+
+  return (
+    <div className="ref-slider" role="group" aria-roledescription="carousel" aria-label="References" onKeyDown={onKey}>
+      <ul className="ref-slides" aria-live="polite">
+          {references.map((r, i) => (
+            <li
+              key={r.name}
+              className={`ref-row tilt${i === active ? ' active' : ''}`}
+              data-tilt="2"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${count}`}
+            >
               <div className="ref-person">
                 <span className="ref-avatar" aria-hidden="true">
                   {r.name.split(' ').map((w) => w[0]).join('')}
@@ -46,7 +55,46 @@ const References = () => (
               )}
             </li>
           ))}
-        </ul>
+      </ul>
+
+      {count > 1 && (
+        <div className="ref-nav">
+          <button type="button" className="filter" onClick={() => go(active - 1)}>
+            <PiArrowLeft aria-hidden="true" /> Previous
+          </button>
+          <div className="ref-dots">
+            {references.map((r, i) => (
+              <button
+                key={r.name}
+                type="button"
+                className={`ref-dot${i === active ? ' active' : ''}`}
+                aria-label={`Show reference from ${r.name}`}
+                aria-current={i === active ? 'true' : undefined}
+                onClick={() => go(i)}
+              />
+            ))}
+          </div>
+          <button type="button" className="filter" onClick={() => go(active + 1)}>
+            Next <PiArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const References = () => (
+  <section id="references" className="section page">
+    <div className="container reveal">
+      <h1 className="page-title">What my clients say</h1>
+      <p className="page-intro">
+        People who have worked with me and can speak to my work.
+        {references.length === 0 &&
+          ' Referee details are available on request, so please get in touch.'}
+      </p>
+
+      {references.length > 0 && (
+        <ReferenceSlider />
       )}
 
       {references.length > 0 && (

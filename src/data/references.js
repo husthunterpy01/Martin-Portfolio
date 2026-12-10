@@ -18,4 +18,11 @@ export const references = [
     relationship: 'Supervised my Autonomous Vehicle Job Profiles project.',
     quote: 'Martin and his group built a great project that tracks the autonomous vehicle jobs currently available. It helps us deliver a more focused syllabus that prepares students for real jobs.',
   },
+  {
+    name: 'Grace Seah-Tan',
+    role: 'Founder & CEO',
+    org: 'Okuru Gift Card App',
+    relationship: 'Client on my Python automation and Klaviyo integration project, facilitated by Bloom and Town of Vic Park.',
+    quote: 'As a non-technical founder, I particularly appreciated Martin\'s ability to understand what I was trying to achieve and translate my business needs into a practical technical solution. … I always felt that he genuinely cared about the success of the project rather than simply completing the assigned tasks.',
+  },
 ];
