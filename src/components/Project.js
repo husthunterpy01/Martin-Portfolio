@@ -7,6 +7,7 @@ import chatbotImg from '../image/proj_image/chatbot_proj.png';
 import movieMgmtImg from '../image/proj_image/movie_proj.png';
 import beeImg from '../image/proj_image/bee_proj.png';
 import nliImg from '../image/proj_image/nli_proj.png';
+import contextMeshImg from '../image/proj_image/context_mesh.png';
 import defaultImg from '../image/proj_image/project_placeholder.png';
 import swanflipImg from '../image/proj_image/swan_flip.png';
 import avArchImg from '../image/proj_image/av_job_architecture.svg';
@@ -98,6 +99,23 @@ export const projectData = [
     hotspots: AV_HOTSPOTS,
     dataFlow: AV_DATA_FLOW,
     featured: true,
+  },
+  {
+    title: 'ContextMesh',
+    topic: 'AI & ML',
+    status: 'In progress',
+    meta: 'Personal project, proposed architecture',
+    desc: 'A proposed context-aware Discord assistant that answers from your own Notion notes. It is designed to retrieve relevant passages from Qdrant and pass them to an LLM before replying. The architecture is a design target: the code is still a scaffold and does not yet implement the full flow.',
+    bullets: [
+      'Planned request path from Discord through Nginx and Cloudflare Workers to the LLM API.',
+      'Planned retrieval over Notion notes in Qdrant, using hybrid search and reranking.',
+      'Planned observability with Elastic and Grafana, and delivery through GitHub, Jenkins and Quay.',
+    ],
+    tech: ['Discord', 'Notion API', 'Qdrant', 'Cloudflare Workers', 'Nginx', 'Jenkins', 'Quay', 'Elastic', 'Grafana'],
+    github: '',
+    live: '',
+    img: contextMeshImg,
+    imgContain: true,
   },
   {
     title: 'Swanflip Marketplace: a UWA marketplace for students',

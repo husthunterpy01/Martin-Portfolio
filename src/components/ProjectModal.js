@@ -49,7 +49,7 @@ const ProjectModal = ({ project, onClose }) => {
   const closeRef = useRef(null);
   const hideTimer = useRef(null);
   const zoomRef = useRef(false);
-  const { title, topic, meta, desc, bullets, tech, live, github, img, hotspots, dataFlow } = project;
+  const { title, topic, meta, desc, bullets, tech, live, github, img, hotspots, dataFlow, status } = project;
   const hasLive = live && live !== '#';
   const hasGithub = github && github !== '#';
   const current = hotspots?.find((h) => h.id === active);
@@ -101,7 +101,10 @@ const ProjectModal = ({ project, onClose }) => {
         </button>
 
         <header className="modal-head">
-          <p className="project-topic">{topic}</p>
+          <p className="project-topic">
+            {topic}
+            {status && <span className="project-status">{status}</span>}
+          </p>
           <h2 id="modal-title" className="modal-title">{title}</h2>
           {meta && <p className="project-meta">{meta}</p>}
         </header>

@@ -15,6 +15,7 @@ const ProjectCard = ({
   topic,
   featured,
   imgContain,
+  status,
   onOpen,
 }) => {
   const hasLive = live && live !== '#';
@@ -36,7 +37,10 @@ const ProjectCard = ({
       )}
 
       <div className="project-body">
-        <p className="project-topic">{topic}</p>
+        <p className="project-topic">
+          {topic}
+          {status && <span className="project-status">{status}</span>}
+        </p>
         <h3 className="project-title">{title}</h3>
         {meta && <p className="project-meta">{meta}</p>}
         {desc && <p className="project-desc">{desc}</p>}
